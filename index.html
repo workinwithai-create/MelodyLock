@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MelodyLock — Live Piano Hook Desk</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body { font-family: system-ui, sans-serif; background: #111; color: #eee; margin: 0; padding: 20px; }
+.container { max-width: 800px; margin: auto; }
+h1 { color: #f90; }
+label { display: block; margin: 10px 0 4px; }
+input, select, button { padding: 8px; font-size: 16px; margin: 4px; }
+button { background: #f90; color: #000; border: none; cursor: pointer; }
+button:disabled { opacity: 0.5; }
+#progress { margin: 10px 0; }
+#status { min-height: 1.2em; color: #0f0; }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>MelodyLock</h1>
+<p>Type 4 chords. Get a live piano chord bed + locked melody hook. Export DAW-ready WAV + MIDI. Break the 8-bar trap.</p>
+<div id="progress">Loading samples... 0/8</div>
+<div id="status">Tap to start audio</div>
+<label>BPM <input type="number" id="bpm" min="60" max="180" value="92"></label>
+<label>Key <select id="key"><option>C</option><option>Am</option><option>G</option><option>F</option></select></label>
+<label>Chords <input type="text" id="chords" value="Am F C G" placeholder="Am F C G"></label>
+<label>Recipe <select id="recipe"><option value="arpeggio">Arpeggio</option><option value="step">Stepwise</option><option value="hook">Hook</option></select></label>
+<button id="play">Play</button> <button id="stop">Stop</button>
+<button id="exportWav">Export WAV</button> <button id="exportMid">Export MIDI</button>
+<p>On iOS silent switch mutes Web Audio. Changes apply next step. Export starts at sample 0, seamless loop.</p>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
